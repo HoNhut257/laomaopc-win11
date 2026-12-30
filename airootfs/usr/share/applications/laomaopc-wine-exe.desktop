@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wine Windows Program Loader
+Comment=Mo va cai dat tep .exe va .msi Windows
+Exec=wine start /unix %f
+Icon=wine
+MimeType=application/x-ms-dos-executable;application/x-msi;application/x-ms-shortcut;
+NoDisplay=false
+Terminal=false

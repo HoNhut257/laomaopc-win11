@@ -105,3 +105,13 @@ mangohud
 lib32-mangohud
 gamemode
 lib32-gamemode
+wine-mono
+wine-gecko
+cabextract
+7zip
+unzip
+desktop-file-utils
+xdg-utils
+discover
+flatpak
+fuse2

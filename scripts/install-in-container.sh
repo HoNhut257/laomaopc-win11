@@ -83,5 +83,7 @@ systemctl enable laomaopc-firstboot.service
 mkinitcpio -P
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=Laomaopc --removable --no-nvram
 grub-mkconfig -o /boot/grub/grub.cfg
+update-desktop-database /usr/share/applications || true
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
 rm -rf /var/cache/pacman/pkg/*
 CHROOT
