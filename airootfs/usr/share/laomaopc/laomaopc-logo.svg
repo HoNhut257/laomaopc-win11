@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160">
+  <defs>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0078d4"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="34" width="92" height="92" rx="22" fill="url(#accent)"/>
+  <path d="M52 56 V104 H86" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="64" r="7" fill="#ffffff"/>
+  <text x="134" y="84" fill="#f8fafc" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="40" font-weight="700" letter-spacing="2">LAOMAOPC OS</text>
+  <text x="136" y="114" fill="#94a3b8" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="17" letter-spacing="4">VERSION 1.0</text>
+</svg>

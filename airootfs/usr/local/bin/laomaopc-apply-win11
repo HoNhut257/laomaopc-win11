@@ -16,7 +16,7 @@ if [[ -d "/usr/share/icons/Win11-dark" ]]; then
   ICON_THEME="Win11-dark"
 fi
 
-# Giao dien Win 11 Dark toi uu nhe may
+# Giao dien Laomaopc Win11 Dark toi uu nhe may
 kwriteconfig6 --file kdeglobals --group General --key ColorScheme "BreezeDark"
 kwriteconfig6 --file kdeglobals --group General --key AccentColor "0,120,212"
 kwriteconfig6 --file kdeglobals --group Icons --key Theme "$ICON_THEME"
@@ -26,7 +26,7 @@ kwriteconfig6 --file kdeglobals --group KDE --key SingleClick "false"
 kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled "false"
 kwriteconfig6 --file baloofilerc --group "Basic Settings" --key Indexing-Enabled "false"
 
-# Bat bo go tieng Viet Fcitx5 Unikey (doi Anh/Viet bang Ctrl + Space)
+# Bo go tieng Viet Fcitx5 Unikey (Ctrl + Space)
 kwriteconfig6 --file kwinrc --group Wayland --key 'InputMethod[$e]' "/usr/share/applications/org.fcitx.Fcitx5.desktop" || true
 mkdir -p "$HOME/.config/fcitx5"
 cat <<'FCITX' > "$HOME/.config/fcitx5/profile"
@@ -47,7 +47,7 @@ Layout=
 0=Default
 FCITX
 
-# Thiet lap Taskbar noi can giua chuan Win 11 + ghim App Store (Discover)
+# Taskbar noi can giua + App Store + Laomaopc Update
 qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
 var allDesktops = desktops();
 for (var i = 0; i < allDesktops.length; i++) {
@@ -83,7 +83,8 @@ tasks.writeConfig("launchers", [
     "applications:net.lutris.Lutris.desktop",
     "applications:org.kde.haruna.desktop",
     "applications:laomaopc-gamemode.desktop",
-    "applications:laomaopc-winmount.desktop"
+    "applications:laomaopc-winmount.desktop",
+    "applications:laomaopc-update.desktop"
 ]);
 
 panel.addWidget("org.kde.plasma.panelspacer");
@@ -92,7 +93,7 @@ panel.addWidget("org.kde.plasma.digitalclock");
 panel.addWidget("org.kde.plasma.showdesktop");
 ' || true
 
-# Gan mac dinh bam dup .exe/.msi, bat kho Flathub va khoi tao o C ao Wine
+# Lien ket bam dup .exe/.msi, kho Flathub va khoi tao o C ao Wine
 xdg-mime default laomaopc-wine-exe.desktop application/x-ms-dos-executable || true
 xdg-mime default laomaopc-wine-exe.desktop application/x-msi || true
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true

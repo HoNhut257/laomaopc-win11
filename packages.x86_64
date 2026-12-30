@@ -132,3 +132,5 @@ exfatprogs
 kdeconnect
 power-profiles-daemon
 partitionmanager
+plymouth
+librsvg

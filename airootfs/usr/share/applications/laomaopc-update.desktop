@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Laomaopc Update
+Comment=Cap nhat he dieu hanh va tinh nang moi tu GitHub
+Exec=konsole -e /usr/local/bin/laomaopc-update
+Icon=system-software-update
+Categories=System;Settings;
+Terminal=false

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_URL="https://github.com/HoNhut257/laomaopc-win11.git"
+BRANCH="main"
+OTA_DIR="/opt/laomaopc-ota"
+
+echo "=========================================="
+echo "     LAOMAOPC OS - TU CAP NHAT (OTA)      "
+echo "=========================================="
+echo ""
+
+if [[ $EUID -ne 0 ]]; then
+    exec sudo /usr/local/bin/laomaopc-update "$@"
+fi
+
+echo "==> [1/4] Dang tai ban cap nhat moi nhat tu GitHub..."
+if [[ -d "$OTA_DIR/.git" ]]; then
+    git -C "$OTA_DIR" fetch origin "$BRANCH"
+    git -C "$OTA_DIR" reset --hard "origin/$BRANCH"
+else
+    rm -rf "$OTA_DIR"
+    git clone --depth 1 -b "$BRANCH" "$REPO_URL" "$OTA_DIR"
+fi
+
+echo "==> [2/4] Dang dong bo tep he thong va script Laomaopc..."
+if [[ -d "$OTA_DIR/airootfs" ]]; then
+    rsync -a "$OTA_DIR/airootfs/" /
+    chmod +x /usr/local/bin/laomaopc-* 2>/dev/null || true
+fi
+
+if [[ -f /etc/laomaopc-os-release ]]; then
+    cp -f /etc/laomaopc-os-release /usr/lib/os-release
+    cp -f /etc/laomaopc-os-release /etc/os-release
+fi
+
+echo "==> [3/4] Dang cap nhat he thong va cai cac goi moi (neu co)..."
+if [[ -f "$OTA_DIR/packages.x86_64" ]]; then
+    mapfile -t PKGS < <(grep -vE '^\s*(#|$)' "$OTA_DIR/packages.x86_64")
+    pacman -Syu --needed --noconfirm "${PKGS[@]}" || pacman -Syu --noconfirm
+else
+    pacman -Syu --noconfirm
+fi
+
+echo "==> [4/4] Dang hoan tat cau hinh sau cap nhat..."
+if [[ -f "$OTA_DIR/ota/post-update.sh" ]]; then
+    bash "$OTA_DIR/ota/post-update.sh"
+fi
+update-desktop-database /usr/share/applications || true
+flatpak update -y || true
+
+NEW_VER=$(cat /etc/laomaopc-version 2>/dev/null || echo "1.0")
+echo ""
+echo "Hoan tat! Laomaopc OS da o phien ban moi nhat ($NEW_VER)."
+read -rp "Nhan Enter de dong cua so..."
