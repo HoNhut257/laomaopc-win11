@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+echo "=== Danh sach phan vung NTFS (Windows) ==="
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT
+echo ""
+read -rp "Nhap duong dan phan vung muon mo (vi du /dev/nvme0n1p3): " DEV
+if [[ -n "$DEV" ]]; then
+  sudo /usr/local/bin/laomaopc-mount-win "$DEV" /mnt/windows
+  nohup dolphin /mnt/windows >/dev/null 2>&1 &
+fi
+read -rp "Nhan Enter de dong cua so..."

@@ -1,0 +1,6 @@
+work/
+out/
+*.img
+*.img.xz
+*.iso
+setup*.ps1

@@ -1,0 +1,11 @@
+[Unit]
+Description=Laomaopc First-Boot Auto Expand Storage
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/laomaopc-firstboot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

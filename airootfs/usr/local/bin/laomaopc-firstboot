@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_PART=$(findmnt -n -o SOURCE / | sed 's/\[.*\]//')
+PARENT_DISK=$(lsblk -no pkname "$ROOT_PART" | head -n1)
+PART_NUM=$(cat "/sys/class/block/$(basename "$ROOT_PART")/partition")
+
+if [[ -n "$PARENT_DISK" && -n "$PART_NUM" ]]; then
+  sgdisk -e "/dev/$PARENT_DISK" || true
+  echo ", +" | sfdisk -N "$PART_NUM" --no-reread --force "/dev/$PARENT_DISK" || true
+  partx -u "/dev/$PARENT_DISK" || true
+  btrfs filesystem resize max / || true
+fi
+
+systemctl disable laomaopc-firstboot.service || true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Open Windows Drive
+Comment=Mo o cung Windows che do bao ve an toan
+Exec=konsole -e /usr/local/bin/laomaopc-open-win
+Icon=drive-harddisk
+Terminal=false
+Type=Application
+Categories=System;

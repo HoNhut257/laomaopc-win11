@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="52%" r="70%">
+      <stop offset="0%" stop-color="#0b2447"/>
+      <stop offset="55%" stop-color="#061224"/>
+      <stop offset="100%" stop-color="#02060d"/>
+    </radialGradient>
+    <linearGradient id="petal1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60cdff"/>
+      <stop offset="55%" stop-color="#0078d4"/>
+      <stop offset="100%" stop-color="#003b73"/>
+    </linearGradient>
+    <linearGradient id="petal2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9be7ff"/>
+      <stop offset="50%" stop-color="#1993e5"/>
+      <stop offset="100%" stop-color="#082f63"/>
+    </linearGradient>
+    <linearGradient id="petal3" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#4cc2ff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#004e92" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <g transform="translate(1920,1080)">
+    <path d="M -980,260 C -760,-460 120,-740 880,-220 C 520,260 -160,640 -980,260 Z" fill="url(#petal1)" opacity="0.82"/>
+    <path d="M -720,-340 C -120,-820 760,-520 1020,220 C 340,480 -340,360 -720,-340 Z" fill="url(#petal2)" opacity="0.72"/>
+    <path d="M -540,480 C -180,-120 420,-340 840,340 C 360,720 -180,760 -540,480 Z" fill="url(#petal3)" opacity="0.88"/>
+    <path d="M -360,-180 C 60,-540 520,-300 420,200 C 120,420 -260,260 -360,-180 Z" fill="#7dd3fc" opacity="0.35"/>
+  </g>
+</svg>

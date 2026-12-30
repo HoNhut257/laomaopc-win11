@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Laomaopc Win11 First Setup
+Exec=/usr/local/bin/laomaopc-apply-win11
+OnlyShowIn=KDE;
+X-KDE-Autostart-Phase=2

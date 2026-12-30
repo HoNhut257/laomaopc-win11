@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Laomaopc Game Mode
+Comment=Che do choi game toan man hinh Gamescope
+Exec=/usr/local/bin/laomaopc-gamemode
+Icon=applications-games
+Terminal=false
+Type=Application
+Categories=Game;

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+RES_W="${LAOMAOPC_W:-1920}"
+RES_H="${LAOMAOPC_H:-1080}"
+REFRESH="${LAOMAOPC_HZ:-60}"
+
+exec gamescope -W "$RES_W" -H "$RES_H" -r "$REFRESH" -f -e -- steam -gamepadui

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DEVICE="${1:-}"
+MOUNT_POINT="${2:-/mnt/windows}"
+
+if [[ -z "$DEVICE" ]]; then
+  echo "Cach dung: sudo laomaopc-mount-win /dev/nvme0n1p3 [/mnt/windows]"
+  exit 1
+fi
+
+mkdir -p "$MOUNT_POINT"
+
+if mount -t ntfs3 -o rw,uid=1000,gid=1000,dmask=022,fmask=133 "$DEVICE" "$MOUNT_POINT" 2>/dev/null; then
+  echo "[Laomaopc] Da gan o Windows tai $MOUNT_POINT (Doc & Ghi binh thuong)."
+else
+  mount -t ntfs3 -o ro,uid=1000,gid=1000 "$DEVICE" "$MOUNT_POINT"
+  echo "[Laomaopc] Phat hien Windows dang khoa o (Fast Startup) -> Da gan an toan che do CHI DOC tai $MOUNT_POINT."
+fi
