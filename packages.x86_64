@@ -98,11 +98,8 @@ lib32-vkd3d
 gnutls
 lib32-gnutls
 openal
-lib32-openal
 gst-plugins-base-libs
-lib32-gst-plugins-base-libs
 gst-plugins-good
-lib32-gst-plugins-good
 gamescope
 mangohud
 lib32-mangohud
